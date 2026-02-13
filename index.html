@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Feliz San Valentín 💖</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at bottom, #0b1e42 0%, #000 100%);
+}
+
+/* Estrellas fijas y fugaces */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+}
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+    100% { opacity: 0.2; transform: scale(1); }
+}
+@keyframes shooting {
+    0% { transform: translateX(0) translateY(0) rotate(45deg); opacity:1; }
+    100% { transform: translateX(-800px) translateY(800px) rotate(45deg); opacity:0; }
+}
+
+h1 {
+    margin-top: 50px;
+    font-size: 3em;
+    color: #ff4f81;
+    text-shadow: 0 0 15px #ff4f81;
+}
+
+.mensaje {
+    max-width: 700px;
+    margin: 30px auto;
+    font-size: 1.3em;
+    line-height: 1.6;
+    color: #fff;
+    text-shadow: 0 0 8px #ff4f81;
+}
+
+.contador {
+    font-size: 1.4em;
+    margin-top: 30px;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff4f81;
+}
+
+/* Corazones flotando */
+.corazon {
+    position: fixed;
+    width: 25px;
+    height: 25px;
+    background: red;
+    transform: rotate(45deg);
+    opacity: 0.8;
+    z-index: 1000;
+    animation: flotar 6s linear infinite;
+}
+.corazon::before, .corazon::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: red;
+    border-radius: 50%;
+}
+.corazon::before { top: -12.5px; left: 0; }
+.corazon::after { left: 12.5px; top: 0; }
+
+@keyframes flotar {
+    0% { transform: translateY(0) rotate(45deg); opacity: 0.8; }
+    100% { transform: translateY(-800px) rotate(45deg); opacity: 0; }
+}
+
+footer { margin-top: 40px; font-size: 1em; opacity: 0.7; }
+</style>
+</head>
+<body>
+
+<h1>✨ Feliz Día de San Valentín ✨</h1>
+
+<div class="mensaje">
+Feliz día de San Valentín a la mujer que ha hecho que mis días sean más hermosos.  
+Cada momento a tu lado es único y especial, y mi amor por ti crece con cada sonrisa. 💖
+</div>
+
+<div class="contador">
+Desde el 25 de febrero de 2025 a las 6:05 a.m. ❤️<br>
+<span id="tiempo"></span> y contando...
+</div>
+
+<footer>Siempre tú y yo 💌</footer>
+
+<script>
+// ===== Contador =====
+const inicio = new Date("2025-02-25T06:05:00");
+function actualizarContador() {
+    const ahora = new Date();
+    const diff = ahora - inicio;
+    const segundos = Math.floor(diff/1000);
+    const dias = Math.floor(segundos / (3600*24));
+    const horas = Math.floor((segundos % (3600*24)) / 3600);
+    const minutos = Math.floor((segundos % 3600) / 60);
+    const seg = segundos % 60;
+    document.getElementById("tiempo").innerHTML = dias+" días, "+horas+" horas, "+minutos+" minutos, "+seg+" segundos";
+}
+setInterval(actualizarContador, 1000);
+
+// ===== Crear corazones =====
+function crearCorazon() {
+    const c = document.createElement("div");
+    c.classList.add("corazon");
+    c.style.left = Math.random()*100+"vw";
+    const size = 15 + Math.random()*20;
+    c.style.width = size+"px";
+    c.style.height = size+"px";
+    c.style.animationDuration = (5+Math.random()*3)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),7000);
+}
+setInterval(crearCorazon,500);
+
+// ===== Crear estrellas =====
+for(let i=0;i<150;i++){
+    const s = document.createElement("div");
+    s.classList.add("star");
+    s.style.top = Math.random()*100+"vh";
+    s.style.left = Math.random()*100+"vw";
+    const size = Math.random()*2 + 1;
+    s.style.width = size+"px";
+    s.style.height = size+"px";
+    s.style.animation = `twinkle ${1+Math.random()*2}s infinite alternate`;
+    document.body.appendChild(s);
+}
+
+// ===== Estrellas fugaces =====
+function estrellaFugaz(){
+    const s = document.createElement("div");
+    s.classList.add("star");
+    s.style.width = "2px";
+    s.style.height = "2px";
+    s.style.background = "white";
+    s.style.top = Math.random()*50+"vh";
+    s.style.left = Math.random()*100+"vw";
+    s.style.borderRadius = "50%";
+    s.style.opacity = 1;
+    s.style.animation = `shooting ${1+Math.random()}s linear forwards`;
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 1500);
+}
+setInterval(estrellaFugaz, 1000);
+</script>
+
+</body>
+</html>
